@@ -22,7 +22,7 @@ const app = new Elysia({})
     })
     .use(note)
     .use(user)
-    .use(swagger({provider: 'swagger-ui'}))
+    .use(swagger({provider: 'swagger-ui'})) // http://localhost:3000/swagger
     .listen(3000);
 
 console.log(

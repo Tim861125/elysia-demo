@@ -1,8 +1,7 @@
 ﻿import { Elysia, t } from 'elysia'
 export const user = new Elysia({ prefix: '/user' })
     .state({
-        user: {} as Record<string, string>,
-        session: {} as Record<number, string>
+        user: {} as Record<string, string>
     })
     .put(
         '/sign-up',
@@ -28,10 +27,9 @@ export const user = new Elysia({ prefix: '/user' })
     .post(
         '/sign-in',
         async ({
-            store: { user, session },
+            store: { user },
             status,
-            body: { username, password },
-            cookie: { token }
+            body: { username, password }
         }) => {
             console.log("Current users", user)
             if (
@@ -43,10 +41,6 @@ export const user = new Elysia({ prefix: '/user' })
                     message: 'Invalid username or password'
                 })
 
-            const key = crypto.getRandomValues(new Uint32Array(1))[0]
-            session[key] = username
-            token.value = key
-
             return {
                 success: true,
                 message: `Signed in as ${username}`
@@ -56,14 +50,6 @@ export const user = new Elysia({ prefix: '/user' })
             body: t.Object({
                 username: t.String({ minLength: 1 }),
                 password: t.String({ minLength: 8 })
-            }),
-            cookie: t.Cookie(
-                {
-                    token: t.Number()
-                },
-                {
-                    secrets: 'seia'
-                }
-            )
+            })
         }
     )
